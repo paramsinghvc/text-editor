@@ -31,9 +31,14 @@ export default function Page({
             <div
               key={i}
               style={{
-                position: 'relative',
+                position: 'absolute',
+                top: ln.y,
+                left: ln.x,
+                width: ln.w,
                 height: ln.h,
                 lineHeight: `${ln.h}px`,
+                whiteSpace: 'pre-wrap',
+                wordBreak: 'break-word',
               }}
             >
               {ln.text}

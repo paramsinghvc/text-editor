@@ -125,6 +125,8 @@ body,
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: break-all;
+	overflow: hidden;
+	resize: none;
   transition: border-color var(--transition-fast), background var(--transition-fast);
 }
 
