@@ -1,0 +1,119 @@
+# ==========================================================
+# Node / TypeScript / JavaScript
+# ==========================================================
+node_modules/
+dist/
+build/
+.cache/
+.tmp/
+out/
+coverage/
+
+# ==========================================================
+# Environment & Config Secrets
+# ==========================================================
+.env
+.env.*.local
+!.env.example
+*.local
+
+# ==========================================================
+# OS & Editor Files
+# ==========================================================
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*.swo
+.idea/
+.vscode/
+*.iml
+*.sublime*
+*.bak
+*.tmp
+
+# ==========================================================
+# TypeScript
+# ==========================================================
+*.tsbuildinfo
+
+# ==========================================================
+# Frontend (Vite / React / Next)
+# ==========================================================
+# Vite
+vite.config.ts.timestamp*
+.vite/
+vite-plugin-ssr/
+
+# Next.js (if used anywhere)
+.next/
+.next-static/
+*.vercel
+
+# React
+*.eslintcache
+*.env.development.local
+*.env.production.local
+*.env.test.local
+
+# ==========================================================
+# Backend (NestJS)
+# ==========================================================
+dist/
+logs/
+*.pid
+*.seed
+*.db
+*.sqlite
+uploads/
+coverage/
+.tmp/
+
+# ==========================================================
+# Docker / Containers
+# ==========================================================
+docker-compose.override.yml
+docker-compose.local.yml
+docker-data/
+*.tar
+*.log
+*~backup*
+
+# ==========================================================
+# Project-specific
+# ==========================================================
+# Editor JSON exports / drafts
+*.export.json
+*.draft.json
+
+# Local test files / sample data
+samples/
+test-output/
+__snapshots__/
+
+# ==========================================================
+# Mac / Linux / Windows System
+# ==========================================================
+Icon?
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==========================================================
+# Optional: Ignore generated pagination cache or images
+# ==========================================================
+.editor-cache/
+.paginate-cache/
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# ==========================================================
+# Yarn / PNPM / npm lockfiles (optional — pick one)
+# ==========================================================
+# Uncomment the one you *don’t* use:
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml

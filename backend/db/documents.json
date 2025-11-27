@@ -1,0 +1,60 @@
+{
+  "documents": {
+    "n5rci4xP": {
+      "id": "n5rci4xP",
+      "title": "Untitled",
+      "content": {},
+      "created_at": "2025-11-26T20:47:47.365Z",
+      "updated_at": "2025-11-26T20:47:47.365Z"
+    },
+    "8eQAz5k6": {
+      "id": "8eQAz5k6",
+      "title": "Untitled",
+      "content": {},
+      "created_at": "2025-11-26T20:48:45.194Z",
+      "updated_at": "2025-11-26T20:48:45.194Z"
+    },
+    "GYl904cr": {
+      "id": "GYl904cr",
+      "title": "Untitled",
+      "content": {
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": ""
+          }
+        ]
+      },
+      "created_at": "2025-11-26T20:50:01.258Z",
+      "updated_at": "2025-11-26T20:50:01.258Z"
+    },
+    "iY11LGMh": {
+      "id": "iY11LGMh",
+      "title": "Doc1",
+      "text": "a\nb\n\n\n\n\ncd\n\n\n\n\n\n\ndsfdsf\n\n\nd\nsf\ndsf\nds\nf\ndsf\ndsf\nsd\nfds\nf\ndsf\n\n\nsadasd\ndsa\nasdd\nsadasd\n\n\n\n\n\n\n\n\nds",
+      "created_at": "2025-11-26T20:51:32.627Z",
+      "updated_at": "2025-11-26T20:53:01.896Z"
+    },
+    "De1iv8LK": {
+      "id": "De1iv8LK",
+      "title": "Doc2",
+      "text": "“Load by ID” fetches and renders exactly the same document state.\n\nExport/Import to .json file as a fallback is acceptable.\n\nNon‑Functional Requirements\n\nDeterministic behavior: reloading the same document reproduces identical layout (within reason for fonts).\n\nNo secrets or paid keys required to run.\n\nClean, readable code. Clear separation of editor state, pagination/layout logic, and persistence.\n\nTech Constraints\n\nAny language/framework is acceptable.\n\nLibraries are allowed. If used, implement or clearly own the pagination behavior.\n\nCSS print‑only pagination is not sufficient; pages must be visible during editing.\n\n\nDeliverables\n\nRepo (GitHub link or zip):\n\nSource code for frontend and backend.\n\nREADME.md with:\n\n\n\ndfdsfdsfd\nsdfd\ndfdssdfdf\n\n\ndsfsdfdsfdsf\n\n\nsdfsdfdf\nPrereqs, setup, run commands.\n\nAPI endpoints with brief request/response examples.\n\nData model description (document schema).\n\nNotes on pagination strategy and implementation.\n\nARCHITECTURE.md (≤2 pages):\n\nEditor state model.\n\nPagination algorithm (how you measure, break, and reflow content).\n\nPersistence flow (client ↔ server).\n\nAI_USAGE.md:\n\nWhat AI tools you used, for what tasks, and any prompts/codegen you relied on.\n\nRunnable demo:\n\nProvide a single command (or short sequence) in the README that reliably starts the demo on a clean machine. \n\nExamples include npm install && npm run dev, docker compose up, make run, or a platform-specific script. Any approach is acceptable as long as it is deterministic and documented.\n\nInclude any environment variables with sensible defaults or a checked-in .env.example.\n\nOptional: You may deploy and host the demo (e.g., Render, Railway, Fly.io, Vercel). If you do, submit the live URL and the full source code with instructions to run locally.\n\n\n\nAcceptance Criteria (we will test)\n\nStart app locally; open editor; type text; see page boundaries and numbers.\n\nAdd enough content to create ≥3 pages.\n\nClick Save; receive an ID; refresh browser; Load by ID; document appears identically (content structure; pagination within reasonable tolerance).\n\nNo runtime errors in console during typical usage.\n\n\nOut of Scope\n\nReal‑time collaboration, multi‑user presence, auth.\n\nNo need to build out functionality for for",
+      "created_at": "2025-11-26T21:19:36.145Z",
+      "updated_at": "2025-11-26T21:20:02.771Z"
+    },
+    "s8L8Oz38": {
+      "id": "s8L8Oz38",
+      "title": "Docx",
+      "text": "Materi — Founding Engineer Case Study (Document Editor)\nContext & Rationale\nThe Materi prototype contains three authoring surfaces: Slides, Sheets, and Documents. dsfdsfdsfudshfidshfid We there are building a unified editor/runtime so high‑stakes work can move between these surfaces with consistent state, persistence, and automation. \n\nIn a document editor, the hardest constraint is editing‑time pagination: a fixed page rectangle that must flow, break, and reflow deterministically while the user types. Print CSS paginates only at print time and does not address live editing or deterministic reloads. This task isolates that problem.\nWhat you build here should demonstrate a small, understandable layout engine coupled to an editor state and a simple persistence layer. Your choices should prioritise determinism, clarity, and testability over breadth of features.\n\nWhy this matters to Materi\n\nPagination correctness under live edits is the long pole for documents; solving it de‑risks downstream features (comments, headers/footers, export, cross‑refs).\n\nSave/load fidelity proves the state is a true source of truth, not an incidental DOM snapshot.\n\nWhat good looks like\n\nClear separation: editor state ↔ pagination/measurement ↔ rendering ↔ persistence.\n\nCentralised layout constants (page size, margins, line metrics).\n\nDeterministic recomputation with bounded reflow work under typical edits.\n\nGoal\n\nBuild a minimal, working document editor with visible pagination. Single‑user, local demo. Use any tech stack and any AI tools. Own the code and be able to explain the backend.\n\nTimebox\n\n24 hours to submit from receipt of case. We understand you have other competing commitments, so if you need an extension please let us know.\n\nWhat to Build\n\n\nA browser‑based editor that: \n\n\n1. Renders content into fixed‑size pages with live pagination. \n\n2. Saves and loads documents via a simple backend API.\n\nFunctional Requirements\nPagination\n\nFixed page size: A4 portrait. Content area ≈ 794×1123 px with reasonable margins.\n\nPages are visible in the editor (not only on print preview).\n\nLive page numbers (e.g., “Page 1 of N”).\n\nEditing reflows content across pages without visual glitches.\n\nSave/Load\n\nBackend API with JSON persistence:\n\nPOST /documents → returns { id } and stores { id, title, content, created_at, updated_at }.\n\nGET /documents/:id → returns full document JSON.\n\nStorage can be file‑based or in‑memory; be explicit.\n\nUI controls:\n\n“Save” assigns/updates an ID and persists the current document.\n\n“Load by ID” fetches and renders exactly the same document state.\n\nExport/Import to .json file as a fallback is acceptable.\n\nNon‑Functional Requirements\n\nDeterministic behavior: reloading the same document reproduces identical layout (within reason for fonts).\n\nNo secrets or paid keys required to run.\n\nClean, readable code. Clear separation of editor state, pagination/layout logic, and persistence.\n\nTech Constraints\n\nAny language/framework is acceptable.\n\nLibraries are allowed. If used, implement or clearly own the pagination behavior.\n\nCSS print‑only pagination is not sufficient; pages must be visible during editing.",
+      "created_at": "2025-11-27T07:29:43.688Z",
+      "updated_at": "2025-11-27T07:29:43.688Z"
+    },
+    "_mWz7Tof": {
+      "id": "_mWz7Tof",
+      "title": "Untitled",
+      "text": "a\n\n\nb\n\n",
+      "created_at": "2025-11-27T07:40:25.954Z",
+      "updated_at": "2025-11-27T07:40:25.954Z"
+    }
+  }
+}

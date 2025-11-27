@@ -1,0 +1,178 @@
+:root {
+  --bg: #fafafa;
+  --ink: #1f1f1f;
+  --muted: #5f6368;
+  --card: #ffffff;
+  --border: #e0e0e0;
+  --page-bg: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.08);
+  --accent: #2563eb;
+  --accent-bg: #f9fbff;
+  --input-bg: #fff;
+  --button-bg: #f8f9fa;
+  --button-hover-bg: #eef2ff;
+  --dashed-border: #c7c7c7;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --transition-fast: 0.15s;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Noto Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Layout */
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+.toolbar strong {
+  font-weight: 600;
+}
+
+.toolbar input,
+.toolbar button {
+  font: inherit;
+  border-radius: var(--radius-md);
+}
+
+.toolbar input[type="text"] {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--ink);
+  width: 260px;
+  transition: border-color var(--transition-fast);
+}
+
+.toolbar input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.toolbar button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  background: var(--button-bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.toolbar button:hover {
+  background: var(--button-hover-bg);
+  border-color: var(--accent);
+}
+
+.toolbar .sep {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+  margin: 0 8px;
+}
+
+/* Canvas & pages */
+.canvas {
+  overflow: auto;
+  padding: 32px;
+  background: var(--bg);
+}
+
+.pages {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.editable-area {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  background: var(--input-bg);
+  color: var(--ink);
+  border: 1px dashed var(--dashed-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+  outline: none;
+  font: inherit;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: break-all;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.editable-area:focus {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.editable-area:empty::before {
+  content: attr(data-placeholder);
+  color: var(--muted);
+  pointer-events: none;
+	font-style: italic;
+  color: var(--muted);
+  opacity: 0.7;
+  display: block;
+}
+
+/* Pages container & individual pages */
+.pages-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.page {
+  position: relative;
+  background: var(--page-bg);
+  color: var(--ink);
+  box-shadow: 0 4px 24px var(--shadow);
+  border-radius: var(--radius-lg);
+}
+
+.page .content {
+  outline: none;
+  white-space: pre-wrap;
+	word-wrap: break-word;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Content area inside each page */
+.content-area {
+  margin: 0 auto;
+}
